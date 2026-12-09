@@ -96,8 +96,11 @@ class FileUploadPage(BasePage):
 
     def upload(self, file_path: Path) -> tuple[str, str]:
         self.upload_file(self.FILE_INPUT, file_path)
-        self.click(self.SUBMIT)
-        return self.text_of(self.HEADING), self.text_of(self.UPLOADED_FILES)
+        self.click_to_load_page(self.SUBMIT)
+        # The form and the result page share the heading selector, so read the
+        # result page's own file list first.
+        uploaded = self.text_of(self.UPLOADED_FILES)
+        return self.text_of(self.HEADING), uploaded
 
 
 class StatusCodesPage(BasePage):
